@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رفيق War Era | morrhadi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090c12;--card:#121722;--soft:#0d121b;--fg:#eef2f8;--mut:#8e99ad;--line:#232b3a;--acc:#f5bd42;--accfg:#1b1303;--good:#43d98a;--bad:#ff7185;--r:20px;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;min-height:100vh;background:radial-gradient(1000px 500px at 85% -120px,#27324d,transparent),radial-gradient(700px 400px at 0 20%,#1c2233,transparent),var(--bg);background-attachment:fixed;color:var(--fg);font:15px/1.65 Cairo,system-ui,"Segoe UI",Tahoma,sans-serif}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:12px max(16px,calc((100% - 1180px)/2));background:#090c12d9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:linear-gradient(145deg,#ffdc85,#d8921a);box-shadow:0 8px 24px #f5bd4238;flex:none}
+h1{margin:0;font-size:clamp(1.15rem,1rem + .8vw,1.6rem);font-weight:800;line-height:1.3}
+h3{margin:2px 0 10px;font-size:1.05rem}
+header .mut{font-size:.78rem}
+main{max-width:1212px;margin-inline:auto;padding:20px 16px}
+button,input{font:inherit;color:var(--fg);background:#1a2130;border:1px solid var(--line);border-radius:13px;padding:11px 18px}
+button{cursor:pointer;font-weight:600;transition:transform .15s,border-color .15s,filter .15s}
+button:hover{border-color:#f5bd4270;filter:brightness(1.1)}button:active{transform:scale(.97)}button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.on{background:linear-gradient(145deg,#ffdc85,#e8a423);color:var(--accfg);border:0;font-weight:800}
+a{color:var(--acc);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+.mut{color:var(--mut)}.good{color:var(--good)}.bad{color:var(--bad)}.dev{color:var(--acc);font-weight:800}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+form.row{max-width:620px;margin-inline:auto}
+.row>input[type=text],.row>input[type=password]{flex:1;min-width:0}
+label.auto{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:18px;flex-wrap:wrap;font-size:.9rem}
+label.auto input{width:19px;height:19px;margin:0;accent-color:var(--acc)}
+.tops,.battles{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.tops{margin-bottom:16px}
+.battles{grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr))}
+.card{min-width:0;background:linear-gradient(180deg,#171e2c,var(--card));border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 10px 30px #0004;overflow-x:auto}
+.tops .card{text-align:center}
+.card.top{border-color:#43d98a70;background:linear-gradient(180deg,#14281f,var(--card))}
+details.card{max-width:620px;margin:20px auto 0}
+.pick{font-size:1.15rem;font-weight:800;color:var(--acc);margin:6px 0}
+.big{font-size:clamp(1.7rem,1.4rem + 1.4vw,2.3rem);font-weight:800;color:var(--good);line-height:1.35;font-variant-numeric:tabular-nums}
+.side{text-align:center;border:1px solid #f5bd4270;border-radius:16px;padding:12px;margin:12px 0;background:linear-gradient(180deg,#f5bd421c,#f5bd4208)}
+.side .big{color:var(--acc)}
+.dmg{text-align:center;background:#43d98a12;border:1px solid #43d98a38;border-radius:16px;padding:10px;margin:8px 0}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.tiles div{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;font-size:.78rem;color:var(--mut);min-width:0}
+.tiles b{display:block;font-size:1.25rem;color:var(--fg);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.tiles div:last-child b{color:var(--acc)}
+.bar{height:10px;border-radius:99px;overflow:hidden;background:#232b3a;margin:10px 0}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#1fa866,#5cf0a6);transition:width .5s}
+.card .card{background:var(--soft);box-shadow:none;padding:6px 10px;margin:10px 0;border-radius:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:8px 5px;border-bottom:1px solid var(--line);text-align:start}th{color:var(--mut);font-size:.75rem;font-weight:600}tr:last-child td{border:0}
+summary{cursor:pointer;color:var(--mut);margin:8px 0}
+.foot{margin:14px 0 0;justify-content:space-between}
+.sk{min-height:90px;border-radius:16px;display:grid;place-items:center;color:var(--mut);background:linear-gradient(90deg,#141a27 25%,#222b3d 50%,#141a27 75%) 0 0/200% 100%;animation:sk 1.3s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.fab{position:fixed;z-index:20;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));border-radius:99px;padding:14px 24px;box-shadow:0 10px 30px #000b}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:20px 16px calc(90px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+h2{font-size:1.15rem;margin:22px 0 12px}
+.card.g0{border-color:#43d98a80}.card.g1{border-color:#f5bd4270}.card.g2{border-color:#ff718560}
+.vs{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800}
+.vs button{padding:6px 12px}.rank{color:var(--acc)}
+.dmg b{display:block;font-size:2.3rem;line-height:1.3;color:var(--good);font-variant-numeric:tabular-nums}
+.side b{font-size:1.3rem;color:var(--acc)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px;margin:0 auto 16px}
+body.co .fab{display:none}
+select{font:inherit;color:var(--fg);background:#1a2130;border:1px solid var(--line);border-radius:13px;padding:11px}
+.row>input[type=number]{flex:1;min-width:120px}
+#main .card{margin-bottom:14px}ul{margin:0;padding-inline-start:20px}
+.tabs{grid-template-columns:repeat(2,1fr)}.tabs.two{grid-template-columns:1fr 1fr}.tabs button{padding:11px 6px}
+.row>input#slv{flex:1;min-width:0}
+label{display:block;max-width:620px;margin:0 auto 12px;color:var(--mut)}label input{display:block;width:100%}label.auto{display:flex}label.auto input{width:19px}
+label select{display:block;width:100%;margin-top:4px}
+</style>
+</head>
+<body>
+<header><div class="logo">⚔️</div><div><h1>رفيق War Era</h1><div class="mut">رادار الغنيمة · تطوير <bdi class="dev">morrhadi</bdi></div></div></header>
+<main id="main"></main>
+<footer>© 2026 · تطوير <bdi class="dev">morrhadi</bdi> · موقع غير رسمي للعبة War Era</footer>
+<script>
+const API='https://api2.warera.io/trpc/';
+const NAMES={cookedFish:'حوت مطيب',heavyAmmo:'ذخيرة ثقيلة',steel:'صلب',bread:'خبز',grain:'قمح',limestone:'حجر جيري',coca:'كوكا',concrete:'خرسانة',oil:'زيت',case1:'صندوق 1',case2:'صندوق 2',lightAmmo:'ذخيرة خفيفة',steak:'ستيك',livestock:'ماشية',cocain:'cocain',lead:'رصاص',fish:'حوت',petroleum:'بترول',ammo:'ذخيرة',iron:'حديد',scraps:'خردة'};
+const $=s=>document.querySelector(s);
+const store={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+// كل النصوص كتدخل كـ textContent باش السميات ديال اللاعبين ما تنفذش ككود
+function el(tag,attrs={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k.startsWith('on'))e[k]=v;else e.setAttribute(k,v)}e.append(...kids.flat().filter(x=>x!==null&&x!==undefined));return e}
+const num=n=>typeof n==='number'?n.toLocaleString('en',{maximumFractionDigits:3}):'—';
+const date=s=>s?new Date(s).toLocaleString('ar-MA'):'—';
+const table=(head,rows)=>el('div',{class:'card'},rows.length?el('table',{},el('tr',{},head.map(h=>el('th',{},h))),rows.map(r=>el('tr',{},r.map(c=>el('td',{},c))))):'ما كاين حتى معطى');
+
+const cache=new Map();
+let queue=[],timer,reqs=0;
+async function get(url){
+  const key=store.get('key');
+  for(let i=0;;i++){
+    reqs++;
+    const r=await fetch(url,key?{headers:{'X-API-Key':key}}:{});
+    if(r.status!==429||i>2)return r;
+    await new Promise(f=>setTimeout(f,15000));
+  }
+}
+const httpError=s=>Error(s===429?'بزاف ديال الطلبات، تسنا شوية وعاود':s===401||s===403?'خاصك مفتاح API صحيح (من الإعدادات)':'السيرفر رجع خطأ '+s);
+const unwrap=x=>{const d=x.result.data;return d&&d.json!==undefined?d.json:d};
+async function single(j){
+  try{const r=await get(API+j.proc+(j.input?'?input='+encodeURIComponent(JSON.stringify(j.input)):''));
+    if(!r.ok)throw httpError(r.status);j.ok(unwrap(await r.json()));
+  }catch(e){j.no(e)}
+}
+async function send(jobs){
+  if(jobs.length===1)return single(jobs[0]);
+  try{
+    const input=Object.fromEntries(jobs.map((j,i)=>[i,j.input||{}]));
+    const r=await get(API+jobs.map(j=>j.proc).join(',')+'?batch=1&input='+encodeURIComponent(JSON.stringify(input)));
+    if(r.status===429)return jobs.forEach(j=>j.no(httpError(429)));
+    const body=await r.json();
+    if(!Array.isArray(body))throw 0;
+    jobs.forEach((j,i)=>body[i]?.result?j.ok(unwrap(body[i])):single(j));
+  }catch{jobs.forEach(single)}
+}
+function flush(){const q=queue;queue=[];timer=0;for(let i=0;i<q.length;i+=15)send(q.slice(i,i+15))}
+function call(proc,input,ttl=30000){
+  const id=proc+JSON.stringify(input||''),hit=cache.get(id);
+  if(hit&&Date.now()-hit.t<ttl)return hit.v;
+  const v=new Promise((ok,no)=>{queue.push({proc,input,ok,no});timer||=setTimeout(flush,15)});
+  cache.set(id,{t:Date.now(),v});v.catch(()=>cache.delete(id));
+  return v;
+}
+async function countries(){const list=await call('country.getAllCountries',null,600000);return{list,name:id=>list.find(c=>c._id===id)?.name||'—'}}
+
+const TIERS=[['common','عادي','#8a9199'],['uncommon','غير شائع','#2f9e58'],['rare','نادر','#3b7fd1'],['epic','ملحمي','#8b5cc9'],['legendary','أسطوري','#c99320'],['mythic','خرافي','#c9483d']];
+const GEAR={knife:'سكين',gun:'مسدس',rifle:'بندقية',sniper:'قناصة',tank:'دبابة',jet:'طائرة',helmet:'خوذة',chest:'درع',pants:'سروال',boots:'صباط',gloves:'قفازات'};
+const WEAP=['knife','gun','rifle','sniper','tank','jet'];
+let cfg={};
+function tierOf(code){const r=cfg.items?.[code]?.rarity;let i=TIERS.findIndex(t=>t[0]===r);if(i<0){const w=WEAP.indexOf(code);i=w>=0?w:(+(code.match(/\d/)||[1])[0])-1}return Math.max(0,Math.min(5,i))}
+function itemText(it){const k=it.code.replace(/\d+$/,''),sk=it.skills||{},st=[];
+  if(sk.attack)st.push('هجوم '+num(sk.attack));if(sk.criticalChance)st.push('حرج '+num(sk.criticalChance)+'%');
+  for(const[a,l]of[['armor','درع'],['dodge','مراوغة'],['precision','دقة'],['criticalDamages','ضرر حرج']])if(sk[a])st.push(l+' '+num(sk[a]));
+  return`${GEAR[k]||it.code} (${TIERS[tierOf(it.code)][1]}) ${st.join('، ')}`}
+const short=n=>new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:2}).format(n);
+
+async function pool(filter,status){
+  let all=[],cursor;
+  for(let i=0;i<60;i++){
+    const r=await call('battleRanking.getRanking',{...filter,dataType:'damage',type:'user',side:'merged',limit:100,...(cursor?{cursor}:{})},60000);
+    all.push(...(r.items||r.rankings||[]));cursor=r.nextCursor;status(all);
+    if(!cursor)return{all,complete:true};
+  }
+  return{all,complete:false};
+}
+
+function poolView(title,{all,complete},uid){
+  const loot=all.filter(x=>x.lootItem),me=all.find(x=>x.user===uid),mine=me?.value||0;
+  const box=el('div',{},el('h3',{},title),el('div',{class:'mut'},`${num(loot.length)} حاجة · ${num(all.length)} لاعب · ${short(all.reduce((a,x)=>a+x.value,0))} ضرر`));
+  if(!complete)box.append(el('div',{class:'bad'},'الترتيب طويل بزاف، النتيجة ناقصة'));
+  if(uid)box.append(el('p',{class:me?.lootItem?'good':''},me?`أنت #${me.rank} بـ ${short(mine)} ضرر: ${me.lootItem?'غادي تاخد '+itemText(me.lootItem):'ما كاينة حتى حاجة فمرتبتك'}`:'مازال ما ضربتيش هنا'));
+  if(!loot.length){box.append(el('p',{class:'mut'},'ما كاينة حتى غنيمة دابا'));return box}
+  const rows=TIERS.map(([,name,color],i)=>{
+    const v=loot.filter(x=>tierOf(x.lootItem.code)===i).map(x=>x.value);if(!v.length)return null;
+    const lo=v.reduce((a,b)=>Math.min(a,b)),hi=v.reduce((a,b)=>Math.max(a,b));
+    return[el('b',{style:'color:'+color},name),num(v.length),`${short(lo)} – ${short(hi)}`,uid?(mine>=lo?'وصلتي':'+'+short(Math.floor(lo-mine)+1)):short(lo)];
+  }).filter(Boolean);
+  box.append(table(['الندرة','العدد','الضرر',uid?'خاصك تزيد':'أقل ضرر'],rows));
+  return box;
+}
+
+async function findMe(name){
+  const s=await call('search.searchAnything',{searchText:name});
+  for(const id of s.userIds.slice(0,8)){const u=await call('user.getUserLite',{userId:id},600000);if(u.username.toLowerCase()===name.toLowerCase())return id}
+  throw Error('ما لقيناش لاعب بهاد السمية بالضبط');
+}
+
+const flag=c=>/^[a-z]{2}$/i.test(c?.code||'')?String.fromCodePoint(...[...c.code.toUpperCase()].map(x=>127397+x.charCodeAt())):'🏳';
+
+function judger(my,P){
+      const has=(list,id)=>(list||[]).includes(id);
+      const judge=(side,other)=>{
+        const id=side.country,oid=other.country,why=[];let score=0,bonus=0,avoid=false;
+        const add=(s,t,pc)=>{score+=s;bonus+=pc||0;why.push(t+(pc?` (+${pc}%)`:''))};
+        if(id===my._id)add(100,'هادي دولتك',P.patrioticBonusPercent);
+        else if(has(my.allies,id))add(60,'حليف لدولتك',P.allianceDamagesBonusPercent);
+        if(oid&&oid===my.enemy)add(30,'كتضرب العدو ديال دولتك',P.enemyDamagesBonusPercent);
+        else if(has(my.warsWith,oid))add(20,'الخصم فحرب مع دولتك');
+        if(oid===my._id){avoid=true;why.push('هادي ضد دولتك')}
+        else if(has(my.allies,oid)){avoid=true;why.push('هادي ضد حليف ديالك')}
+        const money=side.moneyPer1kDamages||0;
+        if(money)why.push(`مكافأة ${num(money)} لكل 1000 ضرر`);
+        return{id,score,bonus,money,why,avoid};
+      };
+      return judge;
+}
+
+// ترتيب الشوط: كنوقفو ملي تسالي الغنيمة ونكونو لقيناك
+async function roundRank(roundId,uid){
+  let all=[],cursor;
+  for(let n=0;n<60;n++){
+    const r=await call('battleRanking.getRanking',{roundId,dataType:'damage',type:'user',side:'merged',limit:100,...(cursor?{cursor}:{})},15000);
+    const page=r.items||r.rankings||[];all.push(...page);cursor=r.nextCursor;
+    if(!cursor||(page.every(p=>!p.lootItem)&&(!uid||all.some(p=>p.user===uid))))break;
+  }
+  return all;
+}
+let noSummary=false;
+
+async function radar(box){
+  const name=el('input',{type:'text',id:'me',placeholder:'سمية اللاعب ديالك',value:store.get('me')});
+  const state=el('span',{class:'mut'}),listBox=el('div',{},el('div',{class:'sk'},'كيتحمل...'));
+  const live=el('input',{type:'checkbox',id:'live'});live.checked=store.get('live')!=='0';
+  live.onchange=()=>{store.set('live',live.checked?'1':'0');state.textContent=live.checked?'':'واقف'};
+  const fab=el('button',{class:'fab on',type:'button'},'🔄 تحديث');
+  const GROUPS=[['🟢 الأسهل — بدا من هنا','g0'],['🟡 المتوسطة','g1'],['🔴 الأصعب','g2'],['⚪ بلا غنيمة دابا','g3']];
+  let cards=new Map(),ctx,busy=false,layout='';
+  const label=id=>`${flag(ctx.c.list.find(z=>z._id===id))} ${ctx.c.name(id)}`;
+  const nameKey=()=>name.value.trim();
+
+  // الدامج: طلب واحد سريع لكل المعارك، قبل أي حساب آخر
+  const paint=k=>{if(!ctx.uid){k.dmg.textContent='—';return}
+    const v=Math.max(k.total??-1,k.round??-1);k.dmg.textContent=v<0?'...':num(Math.floor(v))};
+  const damage=()=>{
+    if(!ctx.uid||noSummary){cards.forEach(paint);return}
+    for(const k of cards.values()){
+      call('battleLootSummary.getByBattleAndUser',{battleId:k.x._id,userId:ctx.uid},1500)
+        .then(r=>{if(r&&typeof r.totalDmg==='number'){k.total=r.totalDmg;paint(k)}})
+        .catch(e=>{if(/مفتاح|40\d/.test(e.message))noSummary=true});
+    }
+    clearTimeout(timer);flush();
+  };
+
+  const arrange=()=>{
+    const all=[...cards.values()];
+    const ok=all.filter(k=>k.info).sort((a,b)=>a.info.left-b.info.left||a.info.target-b.info.target);
+    const size=Math.ceil(ok.length/3);
+    const groups=[ok.slice(0,size),ok.slice(size,size*2),ok.slice(size*2),all.filter(k=>k.done&&!k.info)];
+    const rest=all.filter(k=>!k.done);
+    const sig=JSON.stringify([groups.map(g=>g.map(k=>k.x._id)),rest.map(k=>k.x._id)]);
+    if(sig===layout)return;layout=sig;
+    let n=0;
+    listBox.replaceChildren(...groups.flatMap((g,i)=>g.length?[el('h2',{class:GROUPS[i][1]},`${GROUPS[i][0]} (${g.length})`),
+      el('div',{class:'battles'},g.map(k=>{k.rank.textContent=i<3?'#'+(++n):'';k.node.className='card '+GROUPS[i][1];return k.node}))]:[]),
+      rest.length?el('div',{class:'battles'},rest.map(k=>k.node)):'',
+      all.length?'':el('div',{class:'card'},'ما كاين حتى معركة دابا'));
+  };
+
+  const makeCard=x=>{
+    const k={x,dmg:el('b',{},'...'),rank:el('span',{class:'rank'}),out:el('div',{},el('div',{class:'sk'},'كيتحسب...'))};
+    const whole=el('div'),more=el('details',{},el('summary',{},'غنيمة المعركة كاملة'),whole);
+    more.ontoggle=async()=>{if(!more.open)return;whole.replaceChildren('كيتحمل...');
+      try{whole.replaceChildren(poolView('',await pool({battleId:k.x._id},n=>whole.replaceChildren(`كيتحمل... ${n.length} لاعب`)),ctx.uid))}
+      catch(e){whole.replaceChildren(e.message)}};
+    k.btn=el('button',{type:'button',onclick:()=>refresh(k)},'🔄');
+    k.node=el('div',{class:'card'},
+      el('div',{class:'vs'},k.rank,el('span',{},`${label(x.attacker.country)} ضد ${label(x.defender.country)}`),k.btn),
+      el('div',{class:'dmg'},'الدامج ديالك',k.dmg),k.out,more,
+      el('a',{href:'https://app.warera.io/battle/'+x._id,target:'_blank',rel:'noopener'},'حل المعركة ↗'));
+    return k;
+  };
+
+  const scan=async k=>{
+    if(k.busy)return;k.busy=true;
+    try{
+      const x=k.x,{uid,judge}=ctx,A=judge(x.attacker,x.defender),D=judge(x.defender,x.attacker);
+      const pts=z=>x.currentRound?.[z===A?'attacker':'defender']?.points||0;
+      const best=[A,D].filter(z=>!z.avoid).sort((a,b)=>b.score-a.score||b.money-a.money||pts(b)-pts(a))[0];
+      const say=(t,cls)=>{k.info=null;k.sig='';k.out.replaceChildren(el('div',{class:cls||'mut'},t))};
+      const rid=x.currentRound?._id,all=rid?await roundRank(rid,uid):[];
+      if(rid!==k.rid){k.rid=rid;k.round=undefined}
+      const me=all.find(p=>p.user===uid),mine=Math.floor(me?.value||0);
+      if(uid){k.round=mine;if(k.total===undefined&&noSummary){
+        const w=await pool({battleId:x._id},()=>{});k.total=w.all.find(p=>p.user===uid)?.value||0}
+        paint(k)}
+      if(!best){say('⛔ بلاش من هاد المعركة (ضد دولتك ولا حلفاءك)','bad');return}
+      const loot=all.filter(p=>p.lootItem);
+      if(!loot.length){say('مازال ما كاينة غنيمة فهاد الشوط');return}
+      const needFor=list=>Math.ceil((Math.floor(list.reduce((a,p)=>Math.min(a,p.value),Infinity))+1)*1.2);
+      const target=needFor(loot),left=me?.lootItem?0:Math.max(0,target-mine);
+      k.info={left,target};
+      const sig=JSON.stringify([uid,best.id,target,mine,me?.lootItem?.code,[2,3,4].map(t=>loot.filter(p=>tierOf(p.lootItem.code)===t).map(p=>p.value).at(-1))]);
+      if(sig===k.sig)return;k.sig=sig;
+      const tile=(t,v)=>el('div',{},t,el('b',{},v));
+      k.out.replaceChildren(
+        el('div',{class:'side'},'⚔️ ضرب مع ',el('b',{},label(best.id))),
+        el('div',{class:'tiles'},tile('خصك توصل',num(target)),tile('فالشوط عندك',uid?num(mine):'—'),tile('باقي ليك',!uid?'—':left?num(left):'✅')),
+        el('div',{class:'bar'},el('i',{style:`width:${me?.lootItem?100:Math.min(100,mine/target*100)}%`})),
+        me?.lootItem?el('div',{class:'good'},'راك داخل: '+itemText(me.lootItem)):'',
+        table(['بغيتي','خصك توصل','باقي ليك'],[2,3,4].map(t=>{
+          const list=loot.filter(p=>tierOf(p.lootItem.code)===t),title=el('b',{style:'color:'+TIERS[t][2]},TIERS[t][1]);
+          if(!list.length)return[title,'ما كاينش','—'];
+          const need=needFor(list);
+          return[title,num(need),!uid?'—':me?.lootItem&&tierOf(me.lootItem.code)===t?'✅':num(Math.max(0,need-mine))];
+        })));
+    }catch(e){if(!k.sig)k.out.replaceChildren(el('div',{class:'bad'},e.message));else state.textContent=e.message}
+    finally{k.busy=false;k.done=true;arrange()}
+  };
+
+  const prepare=async()=>{
+    const n=nameKey();store.set('me',n);
+    const[b,c,cfgNow,uid]=await Promise.all([call('battle.getBattles',{isActive:true,limit:20}),countries(),call('gameConfig.getGameConfig',null,600000).catch(()=>({})),n?findMe(n):null]);
+    cfg=cfgNow;
+    const u=uid?await call('user.getUserLite',{userId:uid},600000):null;
+    if(ctx&&ctx.uid!==uid){cards=new Map();layout=''}
+    ctx={b,c,uid,judge:judger(c.list.find(z=>z._id===u?.country)||{},cfg.battle||{})};
+    const next=new Map();
+    for(const x of b.items){const k=cards.get(x._id)||makeCard(x);k.x=x;next.set(x._id,k)}
+    cards=next;
+  };
+
+  const forget=()=>{for(const id of[...cache.keys()])if(id.startsWith('battle'))cache.delete(id)};
+  const refreshAll=async()=>{
+    if(busy)return;busy=true;fab.disabled=true;fab.textContent='⏳';
+    try{
+      forget();await prepare();arrange();damage();
+      // ما كنتسناوش الحساب كامل باش نرجعو نحدثو الدامج
+      cards.forEach(scan);
+    }catch(e){state.textContent=e.message;if(!cards.size)listBox.replaceChildren(el('div',{class:'card bad'},e.message))}
+    finally{busy=false;fab.disabled=false;fab.textContent='🔄 تحديث'}
+  };
+  const refresh=async k=>{
+    k.btn.disabled=true;forget();k.busy=false;
+    damage();await scan(k);k.btn.disabled=false;
+  };
+  const tick=async()=>{
+    let wait=2000;
+    if(live.checked&&!document.hidden&&!box.hidden&&nameKey()===store.get('me')){
+      const before=reqs;
+      await refreshAll();
+      await new Promise(f=>setTimeout(f,400));
+      const limit=store.get('key')?500:100;
+      wait=Math.max(2000,Math.ceil((reqs-before)*60000/limit*1.3));
+      state.textContent=`التحديث الجاي من بعد ${Math.round(wait/1000)} ثواني`;
+    }
+    setTimeout(tick,wait);
+  };
+  fab.onclick=refreshAll;document.body.append(fab);
+  box.append(el('form',{class:'row',onsubmit:e=>{e.preventDefault();refreshAll()}},name,el('button',{class:'on'},'حسب ليا')),el('label',{class:'auto'},live,' تحديث تلقائي ',state),listBox);
+  refreshAll();
+  setTimeout(tick,2000);
+}
+
+async function companies(box){
+  const name=el('input',{type:'text',id:'cme',placeholder:'سمية اللاعب ديالك',value:store.get('me')}),out=el('div'),staffBox=el('div'),marketBox=el('div');
+  let prices={},conf={},mine=[];
+  const itemName=c=>NAMES[c]||c;
+  // الربح فكل نقطة إنتاج = (ثمن البيع - ثمن المواد) ÷ نقاط الإنتاج
+  const perPP=code=>{const it=conf.items?.[code];if(!it?.productionPoints||prices[code]===undefined)return null;
+    let cost=0;for(const[m,q]of Object.entries(it.productionNeeds||{})){if(prices[m]===undefined)return null;cost+=prices[m]*q}
+    return(prices[code]-cost)/it.productionPoints};
+  const market=async()=>{
+    [prices,conf]=await Promise.all([call('itemTrading.getPrices',null,60000),call('gameConfig.getGameConfig',null,600000)]);
+    const best=Object.keys(conf.items||{}).map(c=>[c,perPP(c)]).filter(x=>x[1]!==null).sort((a,b)=>b[1]-a[1]);
+    marketBox.replaceChildren(el('div',{class:'card top'},el('h3',{},'📈 فاش تستثمر دابا'),
+      best.length?el('div',{class:'pick'},'الأحسن: '+itemName(best[0][0])):'ما قدرناش نحسبو',
+      table(['المنتوج','الربح فكل نقطة إنتاج'],best.slice(0,6).map(([c,v])=>[itemName(c),num(v)])),
+      el('div',{class:'mut'},'حسب أثمنة السوق دابا، قبل الأجور والضرائب. الأثمنة كتبدل.')));
+    return best;
+  };
+  const advice=(co,best)=>{
+    const v=perPP(co.itemCode),lv=co.activeUpgradeLevels||{},steel=prices.steel,up=conf.upgradesConfig||{};
+    const engine=up.automatedEngine?.levels||{},now=engine[lv.automatedEngine]?.stats?.dailyProd||0,next=engine[(lv.automatedEngine||0)+1];
+    const room=up.breakRoom?.levels?.[(lv.breakRoom||0)+1];
+    const lines=[];
+    if(v!==null&&best.length&&v<best[0][1]*0.8)lines.push(el('div',{class:'bad'},`⚠️ ${itemName(co.itemCode)} كيربح قل. فكر تبدل لـ ${itemName(best[0][0])} (التبديل فيه تكلفة).`));
+    else if(v!==null)lines.push(el('div',{class:'good'},'✅ المنتوج ديالك مزيان دابا'));
+    if(next){const extra=(next.stats?.dailyProd||0)-now,cost=steel===undefined?null:next.steelCost*steel,days=cost!==null&&v>0&&extra>0?Math.ceil(cost/(extra*v)):null;
+      lines.push(el('div',{},`⚙️ المحرك لمستوى ${next.level}: ${num(next.steelCost)} صلب${cost!==null?` (≈ ${num(cost)})`:''}، كيزيد ${num(extra)} إنتاج فاليوم.`),
+        days?el('div',{class:'pick'},`كيرجع ثمنو فـ ${num(days)} يوم`):'')}
+    else lines.push(el('div',{class:'mut'},'المحرك فأعلى مستوى، ولا ما عندناش معلوماتو'));
+    if(room)lines.push(el('div',{},`🛋 غرفة الراحة لمستوى ${(lv.breakRoom||0)+1}: ${num(room.steelCost)} صلب، حتى لـ ${num(room.stats?.maxWorkers)} عمال.`));
+    return el('div',{class:'card'},el('h3',{},`🏭 ${co.name} · ${itemName(co.itemCode)}`),
+      el('div',{class:'mut'},`المحرك ${num(lv.automatedEngine)} · غرفة الراحة ${num(lv.breakRoom)} · المخزن ${num(lv.storage)} · القيمة ${num(co.estimatedValue)}`),lines);
+  };
+  const run=async e=>{
+    e?.preventDefault();out.replaceChildren(el('div',{class:'sk'},'كيتحمل...'));
+    try{
+      const best=await market(),n=name.value.trim();
+      if(!n){out.replaceChildren(el('div',{class:'card mut'},'كتب سميتك باش تبان الشركات ديالك'));staff();return}
+      store.set('me',n);
+      const id=await findMe(n),list=await call('company.getCompanies',{userId:id,perPage:100});
+      mine=await Promise.all(list.items.map(companyId=>call('company.getById',{companyId})));
+      const order=[...mine].sort((a,b)=>(perPP(a.itemCode)??0)-(perPP(b.itemCode)??0));
+      out.replaceChildren(...(mine.length?[el('h2',{},`الشركات ديالك (${mine.length}) — بدا باللولة`),el('div',{class:'battles'},order.map(c=>advice(c,best)))]:[el('div',{class:'card'},'ما عندك حتى شركة')]));
+    }catch(x){out.replaceChildren(el('div',{class:'card bad'},x.message))}
+    staff();
+  };
+
+  // العمال: الـ API ما كيعطيهمش، داكشي علاش كيتدخلو باليد
+  const load=()=>{try{return JSON.parse(store.get('staff'))||[]}catch{return[]}};
+  const staff=()=>{
+    const list=load(),save=l=>{store.set('staff',JSON.stringify(l));staff()};
+    const who=el('input',{type:'text',id:'wn',placeholder:'سمية العامل'});
+    const num_=(id,ph)=>el('input',{type:'number',id,placeholder:ph,step:'any',min:'0'});
+    const prod=num_('wp','الإنتاج فاليوم'),wage=num_('ww','الأجر فاليوم');
+    const codes=Object.keys(conf.items||{}).filter(c=>perPP(c)!==null);
+    const item=el('select',{id:'wi'},codes.map(c=>el('option',{value:c},'فين خدام: '+itemName(c))));
+    const add=e=>{e.preventDefault();if(!who.value.trim()||!prod.value||!wage.value)return;save([...list,{n:who.value.trim(),p:+prod.value,w:+wage.value,i:item.value}])};
+    const owned=[...new Set(mine.map(c=>c.itemCode))].filter(c=>perPP(c)!==null).sort((a,b)=>perPP(b)-perPP(a));
+    const rows=list.map((w,idx)=>({...w,idx,gain:perPP(w.i)===null?null:w.p*perPP(w.i)-w.w})).sort((a,b)=>(a.gain??0)-(b.gain??0));
+    const verdict=w=>{
+      if(w.gain===null)return el('span',{class:'mut'},'ما نقدرش نحسب');
+      const better=owned.find(c=>perPP(c)>perPP(w.i)*1.1);
+      if(better)return el('span',{class:'pick'},`↪ حولو لشركة ${itemName(better)}: +${num(w.p*(perPP(better)-perPP(w.i)))} فاليوم`);
+      return w.gain<0?el('span',{class:'bad'},'❌ خاسر: بدلو ولا نقص أجرو'):el('span',{class:'good'},'✅ خليه')};
+    staffBox.replaceChildren(el('div',{class:'card'},el('h3',{},'👷 العمال: شكون نبدل؟'),
+      el('p',{class:'mut'},'دخل كل عامل من اللعبة (الإنتاج والأجر). المعلومات كتبقى فالتيليفون ديالك.'),
+      el('form',{class:'row',onsubmit:add},who,prod,wage,item,el('button',{class:'on'},'زيد')),
+      rows.length?table(['العامل','الربح فاليوم','النصيحة',''],rows.map(w=>[w.n,w.gain===null?'—':num(w.gain),verdict(w),el('button',{type:'button',onclick:()=>save(list.filter((_,i)=>i!==w.idx))},'✕')])):''));
+  };
+
+  const tips=['قبل ما تنتج شي حاجة، شوف الربح ديالها فالسوق.','خدم غير العمال اللي تقدر تخلصهم، وخلي فلوس للأجور.','طور الشركة اللي عندك وخليها تربح قبل ما تحل وحدة أخرى.','قبل ما تشري أداة، قارن ثمنها مع الزيادة اللي كتعطي فالإنتاج.','درب العمال اللي كينتجو كثر هما اللولين، وحضي السعادة ديالهم حيت كتأثر على الإنتاج.','عندك نقلة وحدة فابور للشركة، ما تضيعهاش.'];
+  box.append(el('form',{class:'row',onsubmit:run},name,el('button',{class:'on'},'حلل الشركات')),marketBox,out,staffBox,
+    el('div',{class:'card'},el('h3',{},'🎓 نصائح للمبتدئ'),el('ul',{},tips.map(t=>el('li',{},t)))));
+  await run();
+}
+
+// الكونطرات ديال الميو (مزاد المرتزقة)
+async function contracts(box){
+  const sort=el('select',{id:'csort'},[['price','💰 الأحسن: أعلى سعر لكل 1000 ضرر'],['dmgHi','⚔️ أكبر دماج'],['dmgLo','🪶 أصغر دماج'],['pay','🏆 أكبر خلاص إجمالي'],['end','⏱ قرب يسالي']].map(([v,t])=>el('option',{value:v},t)));
+  const cap=el('input',{type:'number',id:'ccap',min:'0',step:'any',placeholder:'شحال تقدر تضرب الميو ديالك؟ (بالمليون)',value:store.get('cap')});
+  const pro=el('input',{type:'checkbox',id:'cpro'});pro.checked=store.get('nopro')==='1';
+  const state=el('div',{class:'mut',style:'text-align:center;margin-bottom:12px'},'كيتحمل...'),out=el('div',{},el('div',{class:'sk'},'كيتحمل...'));
+  let items=[],info=new Map(),ctry,last=0,updated=0,busy=false,failed='',clocks=[];
+
+  const left=end=>{const t=Math.floor((new Date(end)-Date.now())/1000);if(!(t>0))return'سالا';
+    const h=Math.floor(t/3600),m=Math.floor(t%3600/60),sec=t%60;return(h?h+' س ':'')+m+' د '+sec+' ث'};
+  const perK=a=>a.currentPerK??a.initialPerK??0;
+  const pay=a=>a.currentPayout||a.budget||0;
+  const dmg=a=>a.minimumDamage||0;
+  const label=id=>id?`${flag(ctry.list.find(z=>z._id===id))} ${ctry.name(id)}`:'—';
+  const SORT={price:(a,b)=>perK(b)-perK(a)||pay(b)-pay(a),dmgHi:(a,b)=>dmg(b)-dmg(a)||perK(b)-perK(a),dmgLo:(a,b)=>dmg(a)-dmg(b)||perK(b)-perK(a),
+    pay:(a,b)=>pay(b)-pay(a),end:(a,b)=>new Date(a.expiresAt)-new Date(b.expiresAt)};
+
+  const card=(a,i)=>{
+    const b=info.get(a.battle),other=b?.[a.forCountrySide==='attacker'?'defender':'attacker']?.country;
+    const clock=el('b',{},left(a.expiresAt));clocks.push([clock,a.expiresAt]);
+    const tile=(t,v)=>el('div',{},t,el('b',{},v));
+    const medal=sort.value==='price'&&i<3?['🥇','🥈','🥉'][i]:'#'+(i+1);
+    return el('div',{class:'card'+(sort.value==='price'&&i<3?' top':'')},
+      el('div',{class:'vs'},el('span',{class:'rank'},medal),el('span',{},`مع ${label(a.forCountry)}`+(other?` ضد ${label(other)}`:'')),el('span',{class:'mut'},a.professionalsOnly?'⭐ للمحترفين':'للجميع')),
+      el('div',{class:'tiles'},tile('السعر / 1000',num(perK(a))),tile('الدماج المطلوب',short(dmg(a))),tile('الخلاص',num(pay(a)))),
+      el('div',{class:'mut'},`العروض: ${num(a.bids?.length||0)} · المزاد كيسالي من بعد `,clock),
+      el('a',{href:'https://app.warera.io/battle/'+a.battle,target:'_blank',rel:'noopener'},'حل المعركة ↗'));
+  };
+
+  const render=()=>{
+    if(!ctry)return;
+    const max=+cap.value>0?+cap.value*1e6:Infinity;
+    const list=items.filter(a=>new Date(a.expiresAt)>Date.now()&&dmg(a)<=max&&!(pro.checked&&a.professionalsOnly)).sort(SORT[sort.value]);
+    clocks=[];
+    out.replaceChildren(list.length?el('div',{class:'battles'},list.map(card)):el('div',{class:'card mut'},items.length?'ما كاين حتى كونطرا كتناسب الفلتر':'ما كاين حتى كونطرا مفتوحة دابا'));
+  };
+
+  const load=async()=>{
+    if(busy)return;busy=true;last=Date.now();
+    try{
+      ctry=await countries();
+      const all=[];let cursor;
+      for(let i=0;i<6;i++){
+        const r=await call('mercenaryContractAuction.getPaginatedAuctions',{status:'active',limit:50,...(cursor?{cursor}:{})},5000);
+        all.push(...(r.items||[]));cursor=r.nextCursor;if(!cursor)break;
+      }
+      // المعارك باش نعرفو الكونطرا ضد شكون
+      await Promise.all([...new Set(all.map(a=>a.battle))].filter(id=>!info.has(id)).map(id=>call('battle.getById',{battleId:id},600000).then(b=>info.set(id,b)).catch(()=>{})));
+      items=all;updated=Date.now();failed='';render();
+    }catch(e){failed=e.message;if(!updated)out.replaceChildren(el('div',{class:'card bad'},e.message))}
+    finally{busy=false;last=Date.now()}
+  };
+
+  sort.onchange=render;
+  cap.oninput=()=>{store.set('cap',cap.value);render()};
+  pro.onchange=()=>{store.set('nopro',pro.checked?'1':'0');render()};
+  box.append(el('label',{},'الترتيب',sort),el('div',{class:'row',style:'max-width:620px;margin-inline:auto'},cap),el('label',{class:'auto'},pro,' خبي كونطرات المحترفين'),state,out);
+  setInterval(()=>{
+    if(box.hidden||document.hidden)return;
+    clocks.forEach(([node,end])=>node.textContent=left(end));
+    const wait=Math.max(0,Math.ceil((10000-(Date.now()-last))/1000));
+    state.textContent=busy?'كيتحدث...':failed?`⚠️ ${failed} · محاولة أخرى من بعد ${wait} ث`:`${items.length} كونطرا مفتوحة · التحديث من بعد ${wait} ث`;
+    state.className=failed?'bad':'mut';
+    if(!wait)load();
+  },1000);
+  await load();
+}
+
+const SK={attack:['الهجوم','الضرر الأساسي ديال كل ضربة'],precision:['الدقة','كتنقص الضربات اللي كتخطئ'],criticalChance:['فرصة الضربة الحرجة','شحال مرة تجيك ضربة قوية'],criticalDamages:['ضرر الضربة الحرجة','شحال كتزيد الضربة القوية'],
+  health:['الصحة','كتخليك تضرب كثر'],hunger:['الجوع','كتاكل كثر وترجع الصحة'],armor:['الدرع','كتنقص الصحة اللي كتضيع'],dodge:['المراوغة','ضربات بلا ما تضيع صحة'],
+  entrepreneurship:['ريادة الأعمال','تخدم فالشركات ديالك'],energy:['الطاقة','تخدم عند الناس وتاخد أجر'],production:['الإنتاج','شحال تنتج فكل خدمة'],companies:['عدد الشركات','شحال من شركة تقدر تملك']};
+
+// كل التوزيعات الممكنة لمجموعة مهارات، وأحسن نتيجة لكل عدد ديال النقط
+function bestPer(keys,tracks,level,budget,value){
+  const best=Array(budget+1).fill(null),pick={};
+  const walk=(i,cost)=>{
+    if(i===keys.length){const v=value(pick);if(!best[cost]||v>best[cost].v)best[cost]={v,cost,pick:{...pick}};return}
+    const k=keys[i],L=tracks[k]?.levels;
+    for(let n=0;n<=10;n++){const l=L?.[n];if(n&&(!l||(l.unlockAtLevel||0)>level))break;
+      const c=cost+(n?l.totalCost:0);if(c>budget)break;pick[k]=n;walk(i+1,c)}
+  };
+  walk(0,0);
+  for(let c=1;c<=budget;c++)if(!best[c]||(best[c-1]&&best[c-1].v>=best[c].v))best[c]=best[c-1];
+  return best;
+}
+
+async function skillsTab(box){
+  const name=el('input',{type:'text',id:'sme',placeholder:'سمية اللاعب ديالك',value:store.get('me')});
+  const lvl=el('input',{type:'number',id:'slv',placeholder:'ولا كتب اللفل ديالك',min:'1',step:'1'});
+  const out=el('div');let mode='war',last=null;
+  const bw=el('button',{type:'button',class:'on',onclick:()=>setMode('war')},'⚔️ حربي'),be=el('button',{type:'button',onclick:()=>setMode('eco')},'💰 اقتصادي');
+  const style=el('select',{id:'sty'},el('option',{value:'gear'},'🛡 أعلى ضرر ونحافظ على السلاح والعتاد'),el('option',{value:'day'},'🔥 أعلى ضرر فاليوم (استهلاك كثر)'));
+  const styleBox=el('label',{},'نوع اللعب الحربي',style);
+  const ecoNote=el('p',{class:'mut'},'عدد الشركات ثابت على 6.');ecoNote.hidden=true;
+  const setMode=m=>{mode=m;bw.className=m==='war'?'on':'';be.className=m==='eco'?'on':'';styleBox.hidden=m!=='war';ecoNote.hidden=m!=='eco';if(last)render()};
+
+  const render=async()=>{
+    const{level,points,user}=last;out.replaceChildren(el('div',{class:'sk'},'كيتحسب...'));
+    try{
+      const conf=await call('gameConfig.getGameConfig',null,600000),T=conf.skills||{};
+      const val=(k,n)=>T[k]?.levels?.[n]?.value||0;
+      const extra=k=>(Number(user?.skills?.[k]?.weapon)||0)+(Number(user?.skills?.[k]?.equipment)||0);
+      let groups,fixed={},fixedCost=0,perHit;
+      if(mode==='war'){
+        const pct=(k,p)=>val(k,p[k])+extra(k);
+        const hit=p=>{const prec=pct('precision',p),over=Math.max(0,prec-100)*(T.precision?.skillOverflowValue||4);
+          const hitRate=Math.min(prec,100)/100,crit=Math.min(pct('criticalChance',p),100)/100;
+          return(pct('attack',p)+over)*(hitRate+(1-hitRate)*0.5)*(1+crit*pct('criticalDamages',p)/100)};
+        const hits=p=>pct('health',p)*(1+0.1*pct('hunger',p))/((1-Math.min(pct('armor',p),90)/100)*(1-Math.min(pct('dodge',p),90)/100));
+        perHit=hit;
+        // كل ضربة كتنقص 1% من السلاح، إلا الضربات اللي كتراوغ
+        const save=p=>1/(1-Math.min(pct('dodge',p),90)/100);
+        groups=[[['attack','precision','criticalChance','criticalDamages'],hit],[['health','hunger','armor','dodge'],style.value==='gear'?p=>save(p)+hits(p)*1e-9:hits]];
+      }else{
+        let n=0;while(n<10){const l=T.companies?.levels?.[n+1];if(val('companies',n)>=6||!l||(l.unlockAtLevel||0)>level||l.totalCost>points)break;n++}
+        fixed={companies:n};fixedCost=n?T.companies.levels[n].totalCost:0;
+        const eco=p=>(val('entrepreneurship',p.entrepreneurship)+val('energy',p.energy))*0.24*val('production',p.production)+Math.min(val('companies',n),6)*24;
+        groups=[[['entrepreneurship','energy','production'].filter(k=>T[k]),eco]];
+      }
+      const parts=groups.map(([keys,f])=>bestPer(keys,T,level,points-fixedCost,f));
+      let top;
+      if(parts.length===1)top=[parts[0][points-fixedCost]];
+      else for(let c=0;c<=points;c++){const a=parts[0][c],b=parts[1][points-c];if(a&&b&&(!top||a.v*b.v>top[0].v*top[1].v))top=[a,b]}
+      const pick=Object.assign({},fixed,...top.map(x=>x.pick)),used=top.reduce((t,x)=>t+x.cost,fixedCost);
+      const dodge=Math.min(val('dodge',pick.dodge||0)+extra('dodge'),90)/100;
+      const gear=perHit?el('div',{class:'tiles'},...[['ضرر كل ضربة',perHit(pick)],['ضربات بسلاح كامل',100/(1-dodge)],['ضرر من سلاح واحد',perHit(pick)*100/(1-dodge)]].map(([t,v])=>el('div',{},t,el('b',{},num(Math.round(v)))))):'';
+      const rows=Object.entries(pick).sort((a,b)=>b[1]-a[1]).map(([k,n])=>{
+        const now=user?.skills?.[k]?.level;
+        return[el('div',{},el('b',{},SK[k]?.[0]||k),el('div',{class:'mut'},SK[k]?.[1]||'')),el('b',{class:n?'good':'mut'},String(n)),
+          ...(user?[now===undefined?'—':now===n?'✅':`${now} ${n>now?'⬆':'⬇'}`]:[])]});
+      const spent=user?.leveling?.spentSkillPoints,free=user?.leveling?.freeReset;
+      out.replaceChildren(el('div',{class:'card top'},
+        el('h3',{},`${mode==='war'?'⚔️ أحسن توزيع حربي':'💰 أحسن توزيع اقتصادي'} · لفل ${num(level)}`),
+        el('div',{class:'mut'},`عندك ${num(points)} نقطة · غادي تستعمل ${num(used)} · كيبقاو ${num(points-used)}`),
+        gear,table(user?['المهارة','ديرها لفل','دابا عندك']:['المهارة','ديرها لفل'],rows),
+        spent?el('div',{class:'mut'},`إلا بغيتي تبدل التوزيع: ${free?'عندك إعادة فابور':`إعادة التوزيع فيها تقريبا ${num(spent*(conf.user?.resetSkillsCostPerPoint||0))}`}`):''),
+        el('div',{class:'card'},el('h3',{},'كيفاش تطبقو'),el('ul',{},(mode==='war'
+          ?['دخل لصفحة المهارات فاللعبة وطلع كل مهارة حتى للفل اللي فالجدول.','قبل الحرب: لبس السلاح والمعدات، وخلي معاك الماكلة والذخيرة.','ضرب فالمعارك اللي فيها البونيس ديالك، وشوف تبويب الغنيمة.']
+          :['بدا بالإنتاج وعدد الشركات، ومن بعد الباقي.','خدم كل يوم قبل ما تعمر الطاقة وريادة الأعمال، باش ما يضيع والو.','ملي تجمع فلوس، زيد الإدارة (Management) وخدم العمال.']).map(t=>el('li',{},t)))),
+        el('div',{class:'mut'},mode==='war'
+          ?'حساب تقريبي: اعتبرنا الضربة الخاطئة فيها نص الضرر، والماكلة خبز. ما فيهش البونيس ديال المعارك.'
+          :'حساب تقريبي: اعتبرنا المحرك فاللفل الأول وأجر الخدمة كيساوي قيمة الإنتاج. بلا العمال.'));
+    }catch(e){out.replaceChildren(el('div',{class:'card bad'},e.message))}
+  };
+
+  const fromProfile=async e=>{e.preventDefault();const n=name.value.trim();if(!n)return;store.set('me',n);out.replaceChildren(el('div',{class:'sk'},'كيتحلل البروفيل...'));
+    try{const id=await findMe(n),user=await call('user.getUserLite',{userId:id},60000),L=user.leveling||{};
+      last={user,level:L.level||1,points:L.totalSkillPoints??(L.level||1)*4};lvl.value=last.level;render()}
+    catch(x){out.replaceChildren(el('div',{class:'card bad'},x.message))}};
+  const fromLevel=e=>{e.preventDefault();const l=Math.floor(+lvl.value);if(!(l>=1&&l<=100)){out.replaceChildren(el('div',{class:'card bad'},'كتب لفل بين 1 و 100'));return}
+    last={user:null,level:l,points:l*4};render()};
+  style.onchange=()=>{if(last)render()};
+  box.append(el('div',{class:'tabs two'},bw,be),styleBox,ecoNote,
+    el('form',{class:'row',onsubmit:fromProfile},name,el('button',{class:'on'},'حلل البروفيل')),
+    el('form',{class:'row',onsubmit:fromLevel},lvl,el('button',{},'حسب باللفل')),out);
+}
+
+const key=el('input',{type:'password',id:'key',placeholder:'API key',value:store.get('key')}),saved=el('span',{class:'good'});
+(async()=>{
+  const box=el('div'),cont=el('div'),comp=el('div'),skl=el('div'),pages=[[box,'🎁 الغنيمة'],[cont,'📜 الكونطرات',contracts],[comp,'🏭 الشركات',companies],[skl,'🧠 المهارات',skillsTab]],loaded=new Set();
+  const tabs=pages.map(([node,label,init],i)=>el('button',{type:'button',onclick:()=>show(i)},label));
+  const show=i=>{pages.forEach(([node],n)=>{node.hidden=n!==i;tabs[n].className=n===i?'on':''});document.body.classList.toggle('co',i>0);
+    const[node,,init]=pages[i];if(init&&!loaded.has(i)){loaded.add(i);init(node)}};
+  show(0);
+  $('#main').replaceChildren(el('div',{class:'tabs'},tabs),box,cont,comp,skl,el('details',{class:'card'},el('summary',{},'⚙️ API key (اختياري، باش ما يتبلوكاش الموقع)'),
+    el('div',{class:'row'},key,el('button',{onclick:()=>{store.set('key',key.value.trim());cache.clear();saved.textContent='تسجل ✓'}},'سجل')),saved));
+  await radar(box);
+})();
+</script>
+<style>
+#nbell{margin-inline-start:auto;position:relative;font-size:1.2rem;padding:8px 13px}
+#nbadge{position:absolute;top:-6px;left:-6px;background:var(--bad);color:#fff;border-radius:99px;font-size:.7rem;padding:0 6px}
+#npanel{position:fixed;z-index:30;inset:76px 12px auto;max-width:520px;max-height:75vh;overflow:auto;margin-inline:auto}
+#npanel[hidden],#nbadge[hidden]{display:none}
+#npanel textarea,#npanel input{width:100%;margin-bottom:8px;font:inherit;color:var(--fg);background:#1a2130;border:1px solid var(--line);border-radius:13px;padding:11px}
+.nitem{border-bottom:1px solid var(--line);padding:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<script>
+(()=>{
+// ⚙️ الإعداد: عمر هاد 3 ديال المعلومات من Firebase (ماشي أسرار)
+const FB={apiKey:'AIzaSyA9jAhmDlfJSkqhDP2fM_hvvvUGUzsv3zs',db:'https://warera-f8148-default-rtdb.firebaseio.com'};
+
+const ready=FB.apiKey&&FB.db, admin=location.hash==='#admin';
+let items=[],seen=store.get('nseen'),first=true;
+const badge=el('span',{id:'nbadge',hidden:''}),list=el('div'),msg=el('div',{class:'mut'});
+const panel=el('div',{id:'npanel',class:'card',hidden:''});
+const bell=el('button',{id:'nbell',type:'button','aria-label':'الإشعارات',onclick:()=>{
+  panel.hidden=!panel.hidden;
+  if(!panel.hidden){if(window.Notification&&Notification.permission==='default')Notification.requestPermission();
+    if(items[0]){seen=items[0].id;store.set('nseen',seen)}badge.hidden=true}
+}},'🔔',badge);
+
+async function signIn(pass){
+  const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+FB.apiKey,
+    {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.value.trim(),password:pass,returnSecureToken:true})});
+  if(!r.ok)throw Error('الإيميل ولا الكود غالط');
+  store.set('nmail',email.value.trim());
+  return(await r.json()).idToken;
+}
+const url=(path,q='')=>FB.db.replace(/\/$/,'')+path+'.json'+q;
+
+const email=el('input',{type:'email',placeholder:'الإيميل ديالك',value:store.get('nmail')});
+const code=el('input',{type:'password',placeholder:'الكود السري ديالك'});
+const text=el('textarea',{rows:'3',maxlength:'500',placeholder:'التوصية: البونتي، الدولة، السعر...'});
+const link=el('input',{type:'url',placeholder:'رابط المعركة (اختياري)'});
+const sendBtn=el('button',{type:'button',class:'on',onclick:async()=>{
+  if(!ready){msg.textContent='خاصك دير الإعداد ديال Firebase اللول';return}
+  if(!text.value.trim())return;
+  sendBtn.disabled=true;
+  try{const t=await signIn(code.value);
+    const r=await fetch(url('/news','?auth='+t),{method:'POST',body:JSON.stringify({text:text.value.trim(),link:link.value.trim(),time:{'.sv':'timestamp'}})});
+    if(!r.ok)throw Error('ما تصيفطش، راجع القواعد (Rules)');
+    text.value=link.value='';msg.textContent='تصيفط ✓';load();
+  }catch(e){msg.textContent=e.message}
+  sendBtn.disabled=false;
+}},'صيفط للجميع');
+
+async function remove(id){
+  try{const t=await signIn(code.value);
+    const r=await fetch(url('/news/'+id,'?auth='+t),{method:'DELETE'});
+    if(!r.ok)throw Error('ما تمسحش');load();
+  }catch(e){msg.textContent=e.message}
+}
+
+function render(){
+  list.replaceChildren(...(items.length?items.map(n=>el('div',{class:'nitem'},
+    el('div',{},n.text),
+    /^https:\/\//.test(n.link)?el('a',{href:n.link,target:'_blank',rel:'noopener'},'دخل للمعركة ↗'):'',
+    el('div',{class:'mut'},date(n.time)),
+    admin?el('button',{type:'button',onclick:()=>remove(n.id)},'مسح'):''
+  )):[el('div',{class:'mut'},ready?'ما كاين حتى إشعار':'الإشعارات مازال ما تفعلوش')]));
+}
+
+async function load(){
+  if(!ready)return render();
+  try{const r=await fetch(url('/news','?orderBy=%22%24key%22&limitToLast=20'));
+    if(!r.ok)return;
+    const old=items[0]?.id;
+    items=Object.entries(await r.json()||{}).map(([id,v])=>({...v,id})).sort((a,b)=>b.id<a.id?-1:1);
+    render();
+    const fresh=items.filter(n=>!seen||n.id>seen).length;
+    badge.textContent=fresh;badge.hidden=!fresh||!panel.hidden;
+    if(!first&&items[0]&&items[0].id>(old||'')&&window.Notification&&Notification.permission==='granted'){
+      try{new Notification('📣 توصية جديدة',{body:items[0].text})}catch{}
+    }
+    first=false;
+  }catch{}
+}
+
+panel.append(el('h3',{},'📣 توصيات morrhadi'));
+if(admin)panel.append(email,code,text,link,sendBtn,msg);
+panel.append(list);
+document.querySelector('header').append(bell);
+document.body.append(panel);
+load();setInterval(load,60000);
+})();
+</script>
+</body>
+</html>
